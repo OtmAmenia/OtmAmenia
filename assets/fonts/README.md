@@ -1,0 +1,1 @@
+The page currently loads Great Vibes, Playfair Display, and DM Sans from Google Fonts, with system font fallbacks. To self-host fonts, place licensed `.woff2` files here and define `@font-face` rules in `style.css`.

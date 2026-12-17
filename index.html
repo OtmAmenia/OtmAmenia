@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#31594b">
+  <meta name="description" content="The information hub for the OTM Amenia Christmas Retreat, December 21, 2026.">
+  <title>OTM Amenia Christmas Retreat 2026</title>
+  <link rel="icon" href="assets/icons/otm-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="OTM Retreat home"><span class="brand-mark" aria-hidden="true">OTM</span><span>OTM <small>AMENIA RETREAT</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" aria-label="Main navigation">
+      <a href="#welcome">Welcome</a><a href="#theme">Theme</a><a href="#schedule">Schedule</a><a href="#announcements">Updates</a><a href="#questions">Questions</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-grain" aria-hidden="true"></div><div class="stars" aria-hidden="true">✦　·　✧　　 ✦　　·　✧</div>
+      <div class="hero-inner">
+        <p class="eyebrow"><span></span> DECEMBER 21, 2026 <span></span></p>
+        <p class="hero-overline">OTM AMENIA</p>
+        <h1 id="hero-title">Christmas<br>Retreat</h1>
+        <p class="hero-place">AMENIA, NEW YORK</p>
+        <div class="hero-theme">A day to draw near, worship, and reflect<br><strong>Kenosis — Philippians 2</strong></div>
+        <div class="countdown-wrap"><p class="countdown-label">Until we gather</p><div id="countdown" class="countdown" aria-live="off"><span>—</span></div></div>
+        <a class="button button-light" href="#schedule">Explore the schedule <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="mountains" aria-hidden="true"><div class="mountain back"></div><div class="mountain front"></div></div>
+      <span class="hero-spark spark-one" aria-hidden="true">✧</span><span class="hero-spark spark-two" aria-hidden="true">✦</span>
+    </section>
+    <section class="section welcome-section" id="welcome">
+      <div class="section-kicker">A PLACE TO GATHER</div><h2>Welcome, friends</h2>
+      <p class="lead" id="welcome-message"></p>
+      <div class="welcome-details"><span>Monday, December 21, 2026</span><i></i><span>Amenia, New York</span><i></i><span>Eastern Time</span></div>
+    </section>
+    <section class="theme-section" id="theme">
+      <div class="theme-copy"><div class="section-kicker">THIS YEAR'S THEME</div><h2>Kenosis</h2><p class="scripture-ref">Philippians 2</p><p>Kenosis speaks of Christ’s self-emptying humility. We’ll spend the day learning from Jesus’ example through worship, Scripture, fellowship, prayer, and reflection.</p><a class="text-link" href="#schedule">See the day’s rhythm <span aria-hidden="true">→</span></a></div>
+      <blockquote>“Have this mind among yourselves, which is yours in Christ Jesus.”<cite>Philippians 2:5</cite></blockquote>
+      <div class="theme-decoration" aria-hidden="true">✧</div>
+    </section>
+    <section class="section schedule-section" id="schedule">
+      <div class="section-heading"><div><div class="section-kicker">MONDAY · DECEMBER 21</div><h2>A day together</h2></div><p>Times are shown in Eastern Time and can be converted for wherever you’re joining from.</p></div>
+      <div class="timezone-panel"><div class="timezone-title"><span class="timezone-icon" aria-hidden="true">◷</span><div><strong>Your schedule, your time</strong><small id="detected-zone">Finding your time zone…</small></div></div><div class="timezone-controls"><label for="timezone-select">Show schedule in</label><select id="timezone-select" aria-label="Choose a time zone"></select><button id="my-time-button" class="button button-dark" type="button">Show Times in My Local Time</button></div></div>
+      <div class="schedule-table-wrap"><table class="schedule-table"><thead><tr><th scope="col">Eastern Time</th><th scope="col" id="local-heading">Your local time</th><th scope="col">Activity</th></tr></thead><tbody id="schedule-body"></tbody></table></div>
+      <p class="timezone-note">Every activity is converted from America/New_York using its date and local time. Daylight saving time and date changes are handled automatically.</p>
+    </section>
+    <section class="flyer-section">
+      <div class="flyer-copy"><div class="section-kicker">THE OFFICIAL FLYER</div><h2>Keep the details close</h2><p>View or save the retreat flyer for the full day’s schedule and event details.</p><a id="flyer-download" class="button button-light" href="assets/images/official-flyer.png" target="_blank" rel="noopener">View / download flyer <span aria-hidden="true">↗</span></a></div>
+      <a id="flyer-link" class="flyer-frame" href="assets/images/official-flyer.png" target="_blank" rel="noopener" aria-label="Open official retreat flyer"><img id="flyer-image" src="assets/images/official-flyer.png" alt="Official OTM Amenia Christmas Retreat 2026 flyer with the day's schedule"></a>
+    </section>
+    <section class="section announcements-section" id="announcements"><div class="section-heading"><div><div class="section-kicker">A LITTLE NOTEBOARD</div><h2>Announcements</h2></div><p>Check back here for retreat reminders and updates.</p></div><div id="announcement-list" class="announcement-grid"></div></section>
+    <section class="questions-section" id="questions"><div class="questions-inner"><div class="section-kicker">WE’RE HERE TO HELP</div><h2>Questions or comments?</h2><p>Send a private note to the retreat organizers. The form will appear here once its organizer connection is set up.</p><div id="form-placeholder" class="form-placeholder"><span aria-hidden="true">✉</span><div><strong>Question form is being prepared</strong><p>Once organizers connect the private Google Form, you’ll be able to submit a question here.</p></div></div><div id="form-container" class="form-container" hidden></div></div></section>
+    <section class="zoom-section" aria-labelledby="zoom-title"><div class="zoom-icon" aria-hidden="true">✧</div><div><div class="section-kicker">FOR REMOTE PARTICIPANTS</div><h2 id="zoom-title">Join us on Zoom</h2><p>Meeting details are shared through a private, access-protected page. Ask an organizer if you need the private access link.</p></div><a id="zoom-button" class="button button-dark is-disabled" href="#zoom-title" aria-disabled="true">Zoom details not configured <span aria-hidden="true">↗</span></a></section>
+  </main>
+  <footer><a class="footer-brand" href="#home">OTM <span>AMENIA CHRISTMAS RETREAT</span></a><p>December 21, 2026 · Amenia, New York</p><a href="#home" class="back-top">Back to top ↑</a></footer>
+</body>
+</html>
