@@ -12,7 +12,8 @@ A responsive retreat information site built with HTML, CSS, and vanilla JavaScri
 - `config.js` — organizer-editable public text, Supabase project URL/publishable key, and protected Zoom destination.
 - `supabase/schema.sql` — comments tables, grants, and RLS policies.
 - `assets/retreat-poster.png` — new official poster and primary visual reference.
-- `assets/otm-logo-transparent.png` — official transparent OTM logo image used in the header and hero.
+- `assets/otm-logo-transparent.png` — official transparent OTM logo used in the header and hero and as the source for the browser and mobile icons.
+- `assets/favicon.png` and `assets/apple-touch-icon.png` — square transparent icon files proportionally padded from the official logo for browser and mobile icon slots.
 
 ## Preview on your computer
 
@@ -42,7 +43,9 @@ GitHub Pages is static hosting. Anyone can read the published HTML, CSS, JavaScr
 
 Open `config.js` in a text editor to change the welcome message, flyer path, logo path, Supabase project URL and publishable key, protected Zoom information page URL, and announcements. Keep the double quotes around text and commas between list items. Announcements are the `label` and `text` entries in the `announcements` list.
 
-The official `assets/otm-logo-transparent.png` is shared by the top navigation and hero, with its original proportions preserved using `object-fit: contain`. To replace it later, add the new image to `assets/` and update `logoPath` in `config.js`.
+The official `assets/otm-logo-transparent.png` is shared by the top navigation and hero, with its original proportions preserved using `object-fit: contain`. The transparent `assets/favicon.png` and `assets/apple-touch-icon.png` retain the complete logo proportionally inside square canvases for browser and mobile icon slots. They were made from the existing transparent logo; the original header and hero logo file is unchanged. To replace the logo later, add the new image to `assets/`, update `logoPath` in `config.js`, and regenerate/update the icon files and links in `index.html`.
+
+The Theme section includes the full Philippians 2:5–8 passage in a responsive blue panel.
 
 The supplied `assets/retreat-poster.png` is used in the poster preview and view/download links. To replace it, add the new image to the project and update `flyerPath` in `config.js`.
 
