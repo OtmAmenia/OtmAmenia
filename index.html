@@ -3,21 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#31594b">
-  <meta name="description" content="The information hub for the OTM Amenia Christmas Retreat, December 21, 2026.">
-  <title>OTM Amenia Christmas Retreat 2026</title>
-  <link rel="icon" href="assets/icons/otm-mark.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#071d55">
+  <meta name="description" content="The information hub for the OTM Christmas Retreat in Amenia, New York, December 21, 2026.">
+  <title>OTM Christmas Retreat · Kenosis</title>
+  <link rel="icon" href="assets/otm-logo-transparent.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="config.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="comments.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="OTM Retreat home"><span class="brand-mark" aria-hidden="true">OTM</span><span>OTM <small>AMENIA RETREAT</small></span></a>
+    <a class="brand" href="#home" aria-label="OTM Christmas Retreat home">
+      <img class="brand-logo" src="assets/otm-logo-transparent.png" alt="Olivet Teen Mission International">
+    </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav id="main-nav" aria-label="Main navigation">
       <a href="#welcome">Welcome</a><a href="#theme">Theme</a><a href="#schedule">Schedule</a><a href="#announcements">Updates</a><a href="#questions">Questions</a>
@@ -25,43 +29,98 @@
   </header>
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="hero-grain" aria-hidden="true"></div><div class="stars" aria-hidden="true">✦　·　✧　　 ✦　　·　✧</div>
-      <div class="hero-inner">
-        <p class="eyebrow"><span></span> DECEMBER 21, 2026 <span></span></p>
-        <p class="hero-overline">OTM AMENIA</p>
-        <h1 id="hero-title">Christmas<br>Retreat</h1>
-        <p class="hero-place">AMENIA, NEW YORK</p>
-        <div class="hero-theme">A day to draw near, worship, and reflect<br><strong>Kenosis — Philippians 2</strong></div>
-        <div class="countdown-wrap"><p class="countdown-label">Until we gather</p><div id="countdown" class="countdown" aria-live="off"><span>—</span></div></div>
-        <a class="button button-light" href="#schedule">Explore the schedule <span aria-hidden="true">↓</span></a>
+      <div class="snowfall" aria-hidden="true"></div>
+      <div class="hero-top">
+        <div class="event-meta"><p>OTM Christmas Retreat</p><p>December 21, 2026</p><p>Amenia, New York</p></div>
+        <img class="hero-logo" src="assets/otm-logo-transparent.png" alt="Olivet Teen Mission International">
       </div>
-      <div class="mountains" aria-hidden="true"><div class="mountain back"></div><div class="mountain front"></div></div>
-      <span class="hero-spark spark-one" aria-hidden="true">✧</span><span class="hero-spark spark-two" aria-hidden="true">✦</span>
+      <div class="hero-title-block">
+        <h1 id="hero-title">Kenosis</h1>
+        <p class="verse-line"><span></span>Philippians 2<span></span></p>
+        <p class="hero-intro">A day to worship, learn, and reflect in the spirit of Christ.</p>
+        <div class="countdown-wrap"><span class="countdown-label">Until we gather</span><div id="countdown" class="countdown" aria-live="off">—</div></div>
+        <a class="button button-white" href="#schedule">Explore the schedule <span aria-hidden="true">↓</span></a>
+      </div>
+      <a class="poster-peek" href="assets/retreat-poster.png" target="_blank" rel="noopener" aria-label="Open the official retreat poster"><span>Official retreat poster</span><span aria-hidden="true">↗</span></a>
     </section>
     <section class="section welcome-section" id="welcome">
-      <div class="section-kicker">A PLACE TO GATHER</div><h2>Welcome, friends</h2>
+      <div class="section-kicker">A PLACE TO GATHER</div><h2>Welcome</h2>
       <p class="lead" id="welcome-message"></p>
       <div class="welcome-details"><span>Monday, December 21, 2026</span><i></i><span>Amenia, New York</span><i></i><span>Eastern Time</span></div>
     </section>
     <section class="theme-section" id="theme">
-      <div class="theme-copy"><div class="section-kicker">THIS YEAR'S THEME</div><h2>Kenosis</h2><p class="scripture-ref">Philippians 2</p><p>Kenosis speaks of Christ’s self-emptying humility. We’ll spend the day learning from Jesus’ example through worship, Scripture, fellowship, prayer, and reflection.</p><a class="text-link" href="#schedule">See the day’s rhythm <span aria-hidden="true">→</span></a></div>
+      <div class="theme-copy"><div class="section-kicker">OUR RETREAT THEME</div><h2>Kenosis</h2><p class="scripture-ref">Philippians 2</p><p>Kenosis speaks of Christ’s self-emptying humility. We’ll spend the day learning from Jesus’ example through worship, Scripture, fellowship, prayer, and reflection.</p><a class="text-link" href="#schedule">Check out the Schedule <span aria-hidden="true">→</span></a></div>
       <blockquote>“Have this mind among yourselves, which is yours in Christ Jesus.”<cite>Philippians 2:5</cite></blockquote>
-      <div class="theme-decoration" aria-hidden="true">✧</div>
     </section>
     <section class="section schedule-section" id="schedule">
-      <div class="section-heading"><div><div class="section-kicker">MONDAY · DECEMBER 21</div><h2>A day together</h2></div><p>Times are shown in Eastern Time and can be converted for wherever you’re joining from.</p></div>
-      <div class="timezone-panel"><div class="timezone-title"><span class="timezone-icon" aria-hidden="true">◷</span><div><strong>Your schedule, your time</strong><small id="detected-zone">Finding your time zone…</small></div></div><div class="timezone-controls"><label for="timezone-select">Show schedule in</label><select id="timezone-select" aria-label="Choose a time zone"></select><button id="my-time-button" class="button button-dark" type="button">Show Times in My Local Time</button></div></div>
-      <div class="schedule-table-wrap"><table class="schedule-table"><thead><tr><th scope="col">Eastern Time</th><th scope="col" id="local-heading">Your local time</th><th scope="col">Activity</th></tr></thead><tbody id="schedule-body"></tbody></table></div>
+      <div class="section-heading"><div><div class="section-kicker">MONDAY · DECEMBER 21</div><h2>Retreat Schedule</h2></div><p>Times are shown in Eastern Time and can be converted for wherever you’re joining from.</p></div>
+      <div class="timezone-panel glass-panel"><div class="timezone-title"><span class="timezone-icon" aria-hidden="true">◷</span><div><strong>Your schedule, your time</strong><small id="detected-zone">Finding your time zone…</small></div></div><div class="timezone-controls"><label for="timezone-select">Show schedule in</label><select id="timezone-select" aria-label="Choose a time zone"></select><button id="my-time-button" class="button button-white" type="button">Show Times in My Local Time</button></div></div>
+      <div class="schedule-table-wrap glass-panel"><table class="schedule-table"><thead><tr><th scope="col">Eastern Time</th><th scope="col" id="local-heading">Your local time</th><th scope="col">Activity</th></tr></thead><tbody id="schedule-body"></tbody></table></div>
       <p class="timezone-note">Every activity is converted from America/New_York using its date and local time. Daylight saving time and date changes are handled automatically.</p>
     </section>
-    <section class="flyer-section">
-      <div class="flyer-copy"><div class="section-kicker">THE OFFICIAL FLYER</div><h2>Keep the details close</h2><p>View or save the retreat flyer for the full day’s schedule and event details.</p><a id="flyer-download" class="button button-light" href="assets/images/official-flyer.png" target="_blank" rel="noopener">View / download flyer <span aria-hidden="true">↗</span></a></div>
-      <a id="flyer-link" class="flyer-frame" href="assets/images/official-flyer.png" target="_blank" rel="noopener" aria-label="Open official retreat flyer"><img id="flyer-image" src="assets/images/official-flyer.png" alt="Official OTM Amenia Christmas Retreat 2026 flyer with the day's schedule"></a>
+    <section class="poster-section" aria-label="Official retreat poster">
+      <div><div class="section-kicker">THE OFFICIAL POSTER</div><h2>Keep the details close</h2><p>View or save the retreat poster for the full day’s schedule and event details.</p><a id="flyer-download" class="button button-white" href="assets/retreat-poster.png" target="_blank" rel="noopener">View / download poster <span aria-hidden="true">↗</span></a></div>
+      <a id="flyer-link" class="poster-frame" href="assets/retreat-poster.png" target="_blank" rel="noopener" aria-label="Open official retreat poster"><img id="flyer-image" src="assets/retreat-poster.png" alt="Official OTM Christmas Retreat poster: Kenosis, Philippians 2, December 21, 2026, and the retreat schedule"></a>
     </section>
     <section class="section announcements-section" id="announcements"><div class="section-heading"><div><div class="section-kicker">A LITTLE NOTEBOARD</div><h2>Announcements</h2></div><p>Check back here for retreat reminders and updates.</p></div><div id="announcement-list" class="announcement-grid"></div></section>
-    <section class="questions-section" id="questions"><div class="questions-inner"><div class="section-kicker">WE’RE HERE TO HELP</div><h2>Questions or comments?</h2><p>Send a private note to the retreat organizers. The form will appear here once its organizer connection is set up.</p><div id="form-placeholder" class="form-placeholder"><span aria-hidden="true">✉</span><div><strong>Question form is being prepared</strong><p>Once organizers connect the private Google Form, you’ll be able to submit a question here.</p></div></div><div id="form-container" class="form-container" hidden></div></div></section>
-    <section class="zoom-section" aria-labelledby="zoom-title"><div class="zoom-icon" aria-hidden="true">✧</div><div><div class="section-kicker">FOR REMOTE PARTICIPANTS</div><h2 id="zoom-title">Join us on Zoom</h2><p>Meeting details are shared through a private, access-protected page. Ask an organizer if you need the private access link.</p></div><a id="zoom-button" class="button button-dark is-disabled" href="#zoom-title" aria-disabled="true">Zoom details not configured <span aria-hidden="true">↗</span></a></section>
+    <section class="questions-section fellowship-section" id="questions" aria-labelledby="comments-title">
+      <div class="comments-shell">
+        <header class="comments-heading">
+          <div class="section-kicker">GROWING IN FELLOWSHIP</div>
+          <h2 id="comments-title">Leave a note for the community</h2>
+          <p>Share a greeting, encouragement, or reflection with fellow retreat participants.</p>
+        </header>
+        <aside class="comment-reminder glass-panel" aria-label="Privacy reminder">
+          <span class="reminder-icon" aria-hidden="true">✧</span>
+          <p><strong>A kind reminder:</strong> comments are public. Please don’t post private information such as phone numbers, home addresses, email addresses, passwords, meeting links, or details about someone else.</p>
+        </aside>
+        <div class="comments-grid">
+          <section class="comment-compose glass-panel" aria-labelledby="comment-form-title">
+            <h3 id="comment-form-title">Add to the conversation</h3>
+            <p class="comment-helper">Your display name and comment will be visible to everyone.</p>
+            <form id="comment-form" novalidate>
+              <label for="comment-name">Display name <span>(required)</span></label>
+              <input id="comment-name" name="display_name" type="text" minlength="1" maxlength="50" autocomplete="nickname" required>
+              <label for="comment-text">Comment <span>(2–800 characters)</span></label>
+              <textarea id="comment-text" name="comment_text" rows="5" minlength="2" maxlength="800" required></textarea>
+              <div class="comment-form-bottom"><span id="comment-char-count" aria-live="polite">0 / 800</span><button id="comment-submit" class="button button-white" type="submit">Post comment</button></div>
+              <div class="comment-honeypot" aria-hidden="true"><label for="comment-website">Leave this field empty</label><input id="comment-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+              <p id="comment-form-status" class="inline-status" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+          <section class="comment-feed" aria-labelledby="comment-feed-title">
+            <div class="feed-heading"><div><h3 id="comment-feed-title">Community notes</h3><p>Latest 100 comments</p></div><button id="comments-refresh" class="button button-outline" type="button">Refresh</button></div>
+            <p id="comments-status" class="feed-status" role="status" aria-live="polite">Loading comments…</p>
+            <ol id="comment-list" class="comment-list" aria-live="polite"></ol>
+          </section>
+        </div>
+        <details class="organizer-details">
+          <summary>Organizer sign in</summary>
+          <div class="organizer-content">
+            <p>For the authorized retreat organizer account. It is created in Supabase; there is no public sign-up.</p>
+            <form id="organizer-form" class="organizer-form">
+              <label for="organizer-email">Email</label>
+              <input id="organizer-email" name="email" type="email" autocomplete="username" required>
+              <label for="organizer-password">Password</label>
+              <input id="organizer-password" name="password" type="password" autocomplete="current-password" required>
+              <button id="organizer-sign-in" class="button button-white" type="submit">Sign in</button>
+            </form>
+            <div class="organizer-session"><p id="organizer-status" role="status" aria-live="polite">Not signed in.</p><button id="organizer-sign-out" class="button button-outline" type="button" hidden>Sign out</button></div>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section class="zoom-section" aria-labelledby="zoom-title"><div class="zoom-icon" aria-hidden="true">✧</div><div><div class="section-kicker">FOR REMOTE PARTICIPANTS</div><h2 id="zoom-title">Join us on Zoom</h2><p>Meeting details are shared through a private, access-protected page. Ask an organizer if you need the private access link.</p></div><a id="zoom-button" class="button button-white is-disabled" href="#zoom-title" aria-disabled="true" tabindex="-1">Zoom details not configured <span aria-hidden="true">↗</span></a></section>
+    <section class="nativity" aria-hidden="true">
+      <div class="nativity-glow"></div>
+      <svg class="nativity-art" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax meet">
+        <path class="hill" d="M0 205 Q180 158 340 197 T660 184 T940 195 T1200 168 V260 H0Z"/>
+        <path class="pines" d="M0 216l38-68 12 26 18-40 22 41 14-20 34 61zM1060 211l30-55 15 25 19-48 24 47 14-18 38 52zM145 220l26-48 13 20 14-32 21 44zM970 213l20-42 13 21 13-28 25 50z"/>
+        <path class="stable" d="M425 202 600 67 777 202H742L600 99 459 202zM474 195l17-7v67h-17zm217-7 17 7v60h-17zM500 260v-66h200v66z"/>
+        <path class="figures" d="M539 253q-1-38 19-48 12-8 12-24 0-10 10-10t10 10q0 13-10 20l-5 52zm-36 0q-3-22 9-34 11-10 21-1 7 7 3 17l-2 18zm121-18q12-23 29-22 15 2 17 18l-3 22h-43zm-14-30q-14-21 0-33 14-10 27 4l8 29zm75 48q4-36 16-51 10-13 22-5l11 9-12 8-5 43z"/>
+      </svg>
+    </section>
   </main>
-  <footer><a class="footer-brand" href="#home">OTM <span>AMENIA CHRISTMAS RETREAT</span></a><p>December 21, 2026 · Amenia, New York</p><a href="#home" class="back-top">Back to top ↑</a></footer>
+  <footer><a class="footer-brand" href="#home">OTM <span>CHRISTMAS RETREAT</span></a><p>December 21, 2026 · Amenia, New York</p><a href="#home" class="back-top">Back to top ↑</a></footer>
 </body>
 </html>

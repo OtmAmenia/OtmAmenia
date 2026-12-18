@@ -61,7 +61,7 @@ function renderSchedule(zone) {
     const localStart = formatTime(start, zone), localEnd = formatTime(end, zone);
     const dateNote = formatLocalDate(start, zone);
     const changedDate = dateKey(start, zone) !== dateKey(start, EASTERN_ZONE);
-    return `<tr><td>${formatTime(start, EASTERN_ZONE)} – ${formatTime(end, EASTERN_ZONE)}</td><td>${localStart} – ${localEnd}${changedDate ? ` · <small class="date-note">${dateNote}</small>` : ""}</td><td>${item.activity}</td></tr>`;
+    return `<tr><td data-label="Eastern">${formatTime(start, EASTERN_ZONE)} – ${formatTime(end, EASTERN_ZONE)}</td><td data-label="Local">${localStart} – ${localEnd}${changedDate ? ` · <small class="date-note">${dateNote}</small>` : ""}</td><td>${item.activity}</td></tr>`;
   }).join("");
 }
 function initializeTimeZone() {
@@ -89,18 +89,14 @@ function initializeCountdown() {
 function initializeConfig() {
   byId("welcome-message").textContent = config.welcomeMessage || "Welcome! Retreat details will be posted here soon.";
   if (config.flyerPath) { byId("flyer-image").src = config.flyerPath; byId("flyer-link").href = config.flyerPath; byId("flyer-download").href = config.flyerPath; }
-  if (config.logoPath) document.querySelectorAll(".brand-mark").forEach((mark) => { mark.innerHTML = `<img src="${config.logoPath}" alt="" style="width:100%;height:100%;object-fit:contain">`; });
+  if (config.logoPath) document.querySelectorAll(".brand-logo, .hero-logo").forEach((logo) => { logo.src = config.logoPath; });
   byId("announcement-list").innerHTML = (config.announcements || []).map((item) => `<article class="announcement-card"><span>${item.label}</span><p>${item.text}</p></article>`).join("");
-  if (config.googleFormEmbedUrl) {
-    byId("form-placeholder").hidden = true;
-    byId("form-container").hidden = false;
-    byId("form-container").innerHTML = `<iframe title="Private retreat question form" src="${config.googleFormEmbedUrl}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-  }
   if (config.protectedZoomInfoUrl) {
     byId("zoom-button").href = config.protectedZoomInfoUrl;
     byId("zoom-button").textContent = "Open private Zoom details ↗";
     byId("zoom-button").classList.remove("is-disabled");
     byId("zoom-button").removeAttribute("aria-disabled");
+    byId("zoom-button").removeAttribute("tabindex");
     byId("zoom-button").target = "_blank";
     byId("zoom-button").rel = "noopener";
   }
